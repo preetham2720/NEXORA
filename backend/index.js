@@ -17,6 +17,12 @@ app.post("/login",(req,res) => {
     }
 })
 
-app.listen(8000,() => {
-    console.log("Server running")
-})
+// Local development
+if (require.main === module) {
+    app.listen(8000, function () {
+        console.log("Starting Server");
+    });
+}
+
+// Vercel deployment
+module.exports = app;
