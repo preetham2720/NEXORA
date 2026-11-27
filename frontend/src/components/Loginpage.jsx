@@ -40,7 +40,7 @@ function Loginpage(){
         setpasserror(!isPassValid);
 
         if (isEmailValid && isPassValid) {
-            const login = axios.post("http://localhost:8000/login",{mail:email,pass:pass});
+            const login = axios.post("https://nexora-backend-mu.vercel.app/login",{mail:email,pass:pass});
             login.then((data) => {
                 if(data.data){
                     navigate("/dashboard")
